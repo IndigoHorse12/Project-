@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Royal Services</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* ===== NAVBAR ===== */
+      .Nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 60px;
+        height: 80px;
+        background-color: #0a0a0a;
+        border-bottom: 2px solid #F5C518;
+        position: sticky;
+        top: 0;
+        
+      }
+
+      .logo {
+        height: 60px;
+        width: auto;
+      }
+
+      .Nav ul {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+        margin: 0;
+        padding: 0;
+      }
+
+      .Nav ul li a {
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        color: #ffffff;
+        letter-spacing: 1px;
+        transition: color 0.3s ease;
+      }
+
+      .Nav ul li a:hover {
+        color: #F5C518;
+      }
+
+      /* ===== HERO SECTION ===== */
+      .info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 60px 40px;
+        background: url(./background.jpg) center/cover no-repeat;
+        position: relative;
+      }
+
+      /* Dark overlay so text is readable over the background image */
+      .info::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-color: rgba(0, 0, 0, 0.55);
+      }
+
+      .info h1,
+      .info h3 {
+        position: relative; /* sits above the overlay */
+        z-index: 1;
+      }
+
+      .info h1 {
+        font-size: 52px;
+        font-weight: 700;
+        color: #F5C518;
+        letter-spacing: 6px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      .info h3 {
+        font-size: 20px;
+        font-weight: 400;
+        color: #ffffff;
+        letter-spacing: 2px;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        background-color: #0a0a0a;
+        border-top: 2px solid #F5C518;
+      }
+
+      .foot {
+        text-align: center;
+        padding: 24px 40px;
+        color: #ffffff;
+      }
+
+      .foot h3 {
+        font-size: 15px;
+        font-weight: 400;
+        margin-bottom: 8px;
+        color: #cccccc;
+      }
+
+      .foot h3 a {
+        color: #F5C518;
+        text-decoration: none;
+      }
+
+     
+
+      .foot p {
+        font-size: 13px;
+        color: #888888;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 768px) {
+        .Nav {
+          padding: 0 20px;
+          flex-wrap: wrap;
+          height: auto;
+          gap: 10px;
+          padding: 15px 20px;
+        }
+
+        .Nav ul {
+          gap: 16px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .info h1 {
+          font-size: 30px;
+          letter-spacing: 3px;
+        }
+
+        .info h3 {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Section 1: Navbar -->
+    <div class="Nav">
+      <img src="/logo.jpg" class="logo" alt="Royal Services Logo" />
+      <nav>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+         
+          <li><a href="/services.html">Services</a></li>
+          <li><a href="/Contact.html">Contact</a></li>
+          <li><a href="/Privacy.html">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Section 2: Hero -->
+    <div class="info">
+      <h1>Welcome to Royal Services</h1>
+      <h3>The number one car repair shop in the country</h3>
+    </div>
+
+    <!-- Section 3: Footer -->
+    <footer>
+      <div class="foot">
+        <h3>
+          Contact us:
+          <a href="mailto:info@royalservices.com">info@royalservices.com</a>
+        </h3>
+        <p>&copy; 2026 Royal Services. All rights reserved.</p>
+      </div>
+    </footer>
+  </body>
+</html>
