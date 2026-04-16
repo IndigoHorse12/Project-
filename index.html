@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Royal Services</title>
     <style>
-      * {
+      /* ─── Reset ─────────────────────────────────────────── */
+      *, *::before, *::after {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
@@ -19,178 +20,359 @@
         min-height: 100vh;
       }
 
-      /* ===== NAVBAR ===== */
-      .Nav {
+      /* ─── Brand tokens ───────────────────────────────────── */
+      :root {
+        --gold: #f5c518;
+        --black: #0a0a0a;
+        --white: #ffffff;
+        --gray-bg: #f4f4f4;
+        --gray-border: #e0e0e0;
+        --text-body: #444444;
+        --text-muted: #666666;
+        --text-dim: #888888;
+        --text-light: #cccccc;
+      }
+
+      /* ─── Navbar ─────────────────────────────────────────── */
+      .nav {
         display: flex;
         justify-content: space-between;
         align-items: center;
         padding: 0 60px;
         height: 80px;
-        background-color: #0a0a0a;
-        border-bottom: 2px solid #F5C518;
+        background-color: var(--black);
+        border-bottom: 2px solid var(--gold);
         position: sticky;
         top: 0;
-        
+        z-index: 100;
       }
 
-      .logo {
+      .nav__logo {
         height: 60px;
         width: auto;
       }
 
-      .Nav ul {
+      .nav__links {
         list-style: none;
         display: flex;
         gap: 30px;
-        margin: 0;
-        padding: 0;
       }
 
-      .Nav ul li a {
+      .nav__links a {
         text-decoration: none;
         font-size: 15px;
         font-weight: 500;
-        color: #ffffff;
+        color: var(--white);
         letter-spacing: 1px;
         transition: color 0.3s ease;
       }
 
-      .Nav ul li a:hover {
-        color: #F5C518;
+      .nav__links a:hover {
+        color: var(--gold);
       }
 
-      /* ===== HERO SECTION ===== */
-      .info {
+      /* ─── Hero ───────────────────────────────────────────── */
+      .hero {
         flex: 1;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         text-align: center;
-        padding: 60px 40px;
-        background: url(./background.jpg) center/cover no-repeat;
+        padding: 100px 40px;
+        background: url(./background.jpg) center / cover no-repeat;
         position: relative;
+        min-height: 420px;
       }
 
-      /* Dark overlay so text is readable over the background image */
-      .info::before {
+      /* Dark overlay on top of the background image */
+      .hero::before {
         content: "";
         position: absolute;
         inset: 0;
         background-color: rgba(0, 0, 0, 0.55);
       }
 
-      .info h1,
-      .info h3 {
-        position: relative; /* sits above the overlay */
+      .hero__title,
+      .hero__subtitle {
+        position: relative; /* sits above the ::before overlay */
         z-index: 1;
       }
 
-      .info h1 {
+      .hero__title {
         font-size: 52px;
         font-weight: 700;
-        color: #F5C518;
+        color: var(--gold);
         letter-spacing: 6px;
         text-transform: uppercase;
         margin-bottom: 16px;
       }
 
-      .info h3 {
+      .hero__subtitle {
         font-size: 20px;
         font-weight: 400;
-        color: #ffffff;
+        color: var(--white);
         letter-spacing: 2px;
       }
 
-      /* ===== FOOTER ===== */
-      footer {
-        background-color: #0a0a0a;
-        border-top: 2px solid #F5C518;
+      /* ─── Reviews section ────────────────────────────────── */
+      .reviews {
+        background-color: var(--gray-bg);
+        padding: 64px 40px;
+        text-align: center;
       }
 
-      .foot {
+      .reviews__title {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--black);
+        margin-bottom: 10px;
+        letter-spacing: 1px;
+      }
+
+      .reviews__subtitle {
+        font-size: 15px;
+        color: var(--text-muted);
+        margin-bottom: 48px;
+      }
+
+      .reviews__grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* ─── Review card ────────────────────────────────────── */
+      .card {
+        background-color: var(--white);
+        border: 1px solid var(--gray-border);
+        border-top: 3px solid var(--gold);
+        border-radius: 10px;
+        padding: 28px 24px 24px;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      }
+
+      .card__stars {
+        display: flex;
+        gap: 4px;
+      }
+
+      .card__stars svg {
+        width: 16px;
+        height: 16px;
+        fill: var(--gold);
+        flex-shrink: 0;
+      }
+
+      .card__text {
+        font-size: 14px;
+        line-height: 1.75;
+        color: var(--text-body);
+        flex: 1;
+        font-style: italic;
+      }
+
+      .card__author {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--black);
+        letter-spacing: 0.5px;
+      }
+
+      /* ─── Footer ─────────────────────────────────────────── */
+      .footer {
+        background-color: var(--black);
+        border-top: 2px solid var(--gold);
         text-align: center;
         padding: 24px 40px;
-        color: #ffffff;
       }
 
-      .foot h3 {
+      .footer__contact {
         font-size: 15px;
         font-weight: 400;
+        color: var(--text-light);
         margin-bottom: 8px;
-        color: #cccccc;
       }
 
-      .foot h3 a {
-        color: #F5C518;
+      .footer__contact a {
+        color: var(--gold);
         text-decoration: none;
+        transition: opacity 0.2s ease;
       }
 
-     
+      .footer__contact a:hover {
+        opacity: 0.8;
+      }
 
-      .foot p {
+      .footer__copy {
         font-size: 13px;
-        color: #888888;
+        color: var(--text-dim);
       }
 
-      /* ===== RESPONSIVE ===== */
+      /* ─── Responsive ─────────────────────────────────────── */
+
+      /* Tablet: 2-column card grid */
+      @media (max-width: 900px) {
+        .reviews__grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* Mobile: single column, smaller text */
       @media (max-width: 768px) {
-        .Nav {
-          padding: 0 20px;
+        .nav {
+          padding: 15px 20px;
           flex-wrap: wrap;
           height: auto;
-          gap: 10px;
-          padding: 15px 20px;
+          gap: 12px;
         }
 
-        .Nav ul {
+        .nav__links {
           gap: 16px;
           flex-wrap: wrap;
           justify-content: center;
         }
 
-        .info h1 {
+        .hero {
+          padding: 70px 24px;
+          min-height: 320px;
+        }
+
+        .hero__title {
           font-size: 30px;
           letter-spacing: 3px;
         }
 
-        .info h3 {
+        .hero__subtitle {
           font-size: 16px;
+        }
+
+        .reviews {
+          padding: 48px 20px;
+        }
+
+        .reviews__title {
+          font-size: 26px;
+        }
+
+        .reviews__grid {
+          grid-template-columns: 1fr;
+          max-width: 480px;
+        }
+      }
+
+      /* Small phones */
+      @media (max-width: 400px) {
+        .hero__title {
+          font-size: 24px;
+          letter-spacing: 2px;
+        }
+
+        .nav__links a {
+          font-size: 13px;
         }
       }
     </style>
   </head>
 
   <body>
-    <!-- Section 1: Navbar -->
-    <div class="Nav">
-      <img src="/logo.jpg" class="logo" alt="Royal Services Logo" />
+
+    <!-- Navbar -->
+    <header class="nav">
+      <img src="/logo.jpg" class="nav__logo" alt="Royal Services logo" />
       <nav>
-        <ul>
+        <ul class="nav__links">
           <li><a href="/index.html">Home</a></li>
-         
           <li><a href="/services.html">Services</a></li>
           <li><a href="/Contact.html">Contact</a></li>
           <li><a href="/Privacy.html">Privacy</a></li>
         </ul>
       </nav>
-    </div>
+    </header>
 
-    <!-- Section 2: Hero -->
-    <div class="info">
-      <h1>Welcome to Royal Services</h1>
-      <h3>The number one car repair shop in the country</h3>
-    </div>
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="hero__title">Welcome to Royal Services</h1>
+      <p class="hero__subtitle">The number one car repair shop in the country</p>
+    </section>
 
-    <!-- Section 3: Footer -->
-    <footer>
-      <div class="foot">
-        <h3>
-          Contact us:
-          <a href="mailto:info@royalservices.com">info@royalservices.com</a>
-        </h3>
-        <p>&copy; 2026 Royal Services. All rights reserved.</p>
+    <!-- Reviews -->
+    <section class="reviews">
+      <h2 class="reviews__title">Our guests love us</h2>
+      <p class="reviews__subtitle">Here is a word from some of our esteemed clients</p>
+
+      <div class="reviews__grid">
+
+        <!-- Reusable star SVG path — same across all cards -->
+        <article class="card">
+          <div class="card__stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="card__text">
+            "I had a fantastic experience at Royal Services! The staff was
+            friendly and professional, and they fixed my car quickly. Highly
+            recommend!"
+          </p>
+          <p class="card__author">— John D.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="card__text">
+            "Royal Services is the best car repair shop I've ever been to. They
+            were honest about the repairs needed and didn't try to upsell me on
+            unnecessary services. My car runs like new now!"
+          </p>
+          <p class="card__author">— Sarah M.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__stars">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <p class="card__text">
+            "I can't say enough good things about Royal Services. The team is
+            knowledgeable, efficient, and truly cares about their customers. I
+            won't go anywhere else for my car repairs!"
+          </p>
+          <p class="card__author">— Michael S.</p>
+        </article>
+
       </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="footer__contact">
+        Contact us: <a href="mailto:info@royalservices.com">info@royalservices.com</a>
+      </p>
+      <p class="footer__copy">&copy; 2026 Royal Services. All rights reserved.</p>
     </footer>
+
   </body>
 </html>
